@@ -1,0 +1,10 @@
+date,service,unblended cost
+2026-10-01,Amazon Elastic Compute Cloud - Compute,"1,250.40"
+2026-10-02,Amazon Elastic Compute Cloud - Compute,41.10
+2026-10-01,AWS Lambda,12.00
+2026-10-01,Amazon DynamoDB,$88.20
+2026-11-01,Amazon Elastic Compute Cloud - Compute,1300.00
+2026-11-01,AWS Lambda,14.50
+2026-11-01,Amazon DynamoDB,(5.00)
+2026-11-01,Refund,-40
+2026-11-01,AWS Key Management Service,6

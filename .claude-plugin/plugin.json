@@ -1,0 +1,25 @@
+{
+  "name": "aws-cloud-skills",
+  "displayName": "AWS Cloud Skills",
+  "version": "0.1.0",
+  "description": "Agent Skills for AWS: IAM least-privilege review, S3 bucket security, cost reduction from Cost Explorer CSV, CloudWatch alarms, Lambda review, VPC security groups, CloudFormation/CDK template review and backup/DR planning. Scripts work offline on saved CLI output.",
+  "author": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "homepage": "https://github.com/saizul/aws-cloud-skills",
+  "repository": "https://github.com/saizul/aws-cloud-skills",
+  "license": "MIT",
+  "keywords": [
+    "aws",
+    "iam",
+    "least-privilege",
+    "s3",
+    "finops",
+    "cost-optimization",
+    "cloudwatch",
+    "lambda",
+    "cloudformation",
+    "cdk"
+  ]
+}

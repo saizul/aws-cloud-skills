@@ -1,0 +1,21 @@
+{
+  "BackupPlan": {
+    "BackupPlanName": "prod-daily",
+    "Rules": [
+      {
+        "RuleName": "daily",
+        "TargetBackupVaultName": "Default",
+        "ScheduleExpression": "cron(0 5 ? * * *)",
+        "StartWindowMinutes": 480,
+        "CompletionWindowMinutes": 10080,
+        "Lifecycle": {
+          "MoveToColdStorageAfterDays": 30,
+          "DeleteAfterDays": 60
+        }
+      }
+    ]
+  },
+  "BackupPlanId": "8c9a1b2d-0000-4000-8000-000000000001",
+  "BackupPlanArn": "arn:aws:backup:eu-west-1:111122223333:backup-plan:8c9a1b2d-0000-4000-8000-000000000001",
+  "VersionId": "v1"
+}

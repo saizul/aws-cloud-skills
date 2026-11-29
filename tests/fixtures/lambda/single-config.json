@@ -1,0 +1,38 @@
+{
+  "Configuration": {
+    "FunctionName": "orders-api",
+    "Runtime": "nodejs22.x",
+    "Role": "arn:aws:iam::111122223333:role/orders",
+    "Handler": "index.handler",
+    "Timeout": 10,
+    "MemorySize": 1024,
+    "Architectures": [
+      "arm64"
+    ],
+    "PackageType": "Zip",
+    "TracingConfig": {
+      "Mode": "Active"
+    },
+    "DeadLetterConfig": {
+      "TargetArn": "arn:aws:sqs:eu-west-1:111122223333:orders-dlq"
+    },
+    "Environment": {
+      "Variables": {
+        "PAYMENT_SECRET_ID": "payments/stripe",
+        "TABLE_NAME": "orders"
+      }
+    },
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "VpcConfig": {
+      "SubnetIds": [
+        "subnet-0aaa",
+        "subnet-0bbb"
+      ],
+      "SecurityGroupIds": [
+        "sg-0aaa"
+      ],
+      "VpcId": "vpc-0aaa"
+    }
+  }
+}

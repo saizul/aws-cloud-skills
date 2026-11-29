@@ -1,0 +1,133 @@
+{
+  "UserDetailList": [
+    {
+      "UserName": "legacy-ci",
+      "UserPolicyList": [
+        {
+          "PolicyName": "mfa",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Deny",
+                "Action": "*",
+                "Resource": "*",
+                "Condition": {
+                  "Bool": {
+                    "aws:MultiFactorAuthPresent": "false"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "GroupDetailList": [],
+  "RoleDetailList": [
+    {
+      "RoleName": "app-runtime",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "escalate",
+          "PolicyDocument": "%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Action%22%3A%20%5B%22iam%3AAttachRolePolicy%22%2C%20%22iam%3ACreatePolicyVersion%22%5D%2C%20%22Resource%22%3A%20%22%2A%22%7D%5D%7D"
+        }
+      ],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ]
+    },
+    {
+      "RoleName": "AWSServiceRoleForSupport",
+      "Path": "/aws-service-role/support.amazonaws.com/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "support.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ]
+    }
+  ],
+  "Policies": [
+    {
+      "PolicyName": "AdministratorAccess",
+      "Arn": "arn:aws:iam::aws:policy/AdministratorAccess",
+      "PolicyVersionList": [
+        {
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "*",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "PolicyName": "old-version",
+      "Arn": "arn:aws:iam::111122223333:policy/old-version",
+      "PolicyVersionList": [
+        {
+          "IsDefaultVersion": false,
+          "Document": {
+            "Statement": []
+          }
+        },
+        {
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2008-10-17",
+            "Statement": [
+              {
+                "Sid": "A",
+                "Effect": "Allow",
+                "Action": "s3:ListBucket",
+                "Resource": "arn:aws:s3:::b"
+              },
+              {
+                "Sid": "A",
+                "Effect": "Allow",
+                "Action": "s3:GetObject",
+                "Resource": "arn:aws:s3:::b/*"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

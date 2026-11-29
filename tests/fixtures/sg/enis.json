@@ -1,0 +1,24 @@
+{
+  "NetworkInterfaces": [
+    {
+      "NetworkInterfaceId": "eni-1",
+      "Groups": [
+        {
+          "GroupId": "sg-0a1",
+          "GroupName": "bastion"
+        }
+      ]
+    },
+    {
+      "NetworkInterfaceId": "eni-2",
+      "Groups": [
+        {
+          "GroupId": "sg-0d4"
+        },
+        {
+          "GroupId": "sg-0f6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+lineItem/UsageStartDate,lineItem/ProductCode,lineItem/UsageType,lineItem/UnblendedCost
+2026-10-03T00:00:00Z,AmazonEC2,EU-NatGateway-Bytes,180.25
+2026-10-03T00:00:00Z,AmazonEC2,EU-NatGateway-Hours,32.40
+2026-10-04T00:00:00Z,AmazonEC2,EU-EBS:VolumeUsage.gp2,95.00
+2026-10-04T00:00:00Z,AmazonVPC,EU-PublicIPv4:IdleAddress,10.80
+2026-10-05T00:00:00Z,AmazonCloudWatch,EU-DataProcessing-Bytes,60.00

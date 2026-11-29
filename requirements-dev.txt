@@ -1,0 +1,4 @@
+pytest>=8
+ruff>=0.6
+# Optional: lets cfn_review.py read YAML templates and enables the YAML tests.
+pyyaml>=6

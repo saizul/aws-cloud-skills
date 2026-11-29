@@ -1,0 +1,9 @@
+{
+  "PolicyName": "deploy-all",
+  "PolicyDocument": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {"Sid": "Everything", "Effect": "Allow", "Action": "*", "Resource": "*"}
+    ]
+  }
+}

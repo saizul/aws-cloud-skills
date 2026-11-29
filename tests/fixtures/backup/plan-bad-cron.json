@@ -1,0 +1,15 @@
+{
+  "BackupPlan": {
+    "BackupPlanName": "bad",
+    "Rules": [
+      {
+        "RuleName": "r",
+        "TargetBackupVaultName": "v",
+        "ScheduleExpression": "cron(0 5 * *)",
+        "Lifecycle": {
+          "DeleteAfterDays": 7
+        }
+      }
+    ]
+  }
+}

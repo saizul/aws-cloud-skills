@@ -1,0 +1,146 @@
+{
+ "Parameters": {
+  "DbPasswordSecretName": {
+   "Type": "String"
+  },
+  "AdminPassword": {
+   "Type": "String",
+   "NoEcho": true
+  }
+ },
+ "Resources": {
+  "Bucket": {
+   "Type": "AWS::S3::Bucket",
+   "DeletionPolicy": "Retain",
+   "UpdateReplacePolicy": "Retain",
+   "Properties": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "VersioningConfiguration": {
+     "Status": "Enabled"
+    },
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "aws:kms"
+       },
+       "BucketKeyEnabled": true
+      }
+     ]
+    }
+   }
+  },
+  "BucketPolicy": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "Bucket"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Effect": "Deny",
+       "Principal": "*",
+       "Action": "s3:*",
+       "Resource": "*",
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "false"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "Db": {
+   "Type": "AWS::RDS::DBInstance",
+   "Properties": {
+    "Engine": "postgres",
+    "StorageEncrypted": true,
+    "PubliclyAccessible": false,
+    "BackupRetentionPeriod": 7,
+    "DeletionProtection": true,
+    "MultiAZ": true,
+    "ManageMasterUserPassword": true,
+    "MasterUserPassword": "{{resolve:secretsmanager:db:SecretString:password}}"
+   }
+  },
+  "Table": {
+   "Type": "AWS::DynamoDB::Table",
+   "DeletionPolicy": "Retain",
+   "Properties": {
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": true
+    },
+    "DeletionProtectionEnabled": true
+   }
+  },
+  "Logs": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "RetentionInDays": 30
+   }
+  },
+  "Dlq": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {}
+  },
+  "Queue": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "RedrivePolicy": {
+     "deadLetterTargetArn": {
+      "Fn::GetAtt": [
+       "Dlq",
+       "Arn"
+      ]
+     },
+     "maxReceiveCount": 5
+    }
+   }
+  },
+  "AlbSg": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "alb",
+    "SecurityGroupIngress": [
+     {
+      "IpProtocol": "tcp",
+      "FromPort": 443,
+      "ToPort": 443,
+      "CidrIp": "0.0.0.0/0"
+     }
+    ]
+   }
+  },
+  "Fn": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Runtime": "python3.13",
+    "Environment": {
+     "Variables": {
+      "DB_SECRET_ARN": {
+       "Ref": "X"
+      }
+     }
+    }
+   }
+  },
+  "Lt": {
+   "Type": "AWS::EC2::LaunchTemplate",
+   "Properties": {
+    "LaunchTemplateData": {
+     "MetadataOptions": {
+      "HttpTokens": "required"
+     }
+    }
+   }
+  }
+ }
+}

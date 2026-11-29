@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "Logs", "Effect": "Allow", "Action": ["logs:CreateLogStream", "logs:PutLogEvents"], "Resource": "*"},
+    {"Sid": "Data", "Effect": "Allow", "Action": "dynamodb:*", "Resource": "*"},
+    {"Sid": "Secrets", "Effect": "Allow", "Action": ["secretsmanager:GetSecretValue", "kms:Decrypt"], "Resource": "*"},
+    {"Sid": "Pass", "Effect": "Allow", "Action": ["iam:PassRole", "lambda:CreateFunction"], "Resource": "*"},
+    {"Sid": "Read", "Effect": "Allow", "Action": ["s3:Get*", "ec2:DescribeInstances"], "Resource": "*"},
+    {"Sid": "Read", "Effect": "Allow", "NotAction": "iam:*", "Resource": "*"}
+  ]
+}

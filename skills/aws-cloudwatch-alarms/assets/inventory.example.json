@@ -1,0 +1,14 @@
+{
+  "sns_topic_arn": "arn:aws:sns:eu-west-1:111122223333:ops-page",
+  "lambda": [
+    {"name": "orders-api", "timeout_seconds": 10},
+    {"name": "nightly-report", "timeout_seconds": 300, "thresholds": {"Errors": 1}}
+  ],
+  "alb": ["app/web-prod/50dc6c495c0c9188"],
+  "apigateway": ["orders-api"],
+  "rds": [{"name": "prod-db", "free_storage_gb": 20}],
+  "sqs": [{"name": "orders", "max_age_seconds": 600}],
+  "sqs_dlq": ["orders-dlq"],
+  "ec2": ["i-0123456789abcdef0"],
+  "dynamodb": ["orders"]
+}

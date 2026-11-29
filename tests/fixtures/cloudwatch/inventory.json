@@ -1,0 +1,14 @@
+{
+  "lambda": [
+    {
+      "name": "orders-api",
+      "timeout_seconds": 10
+    }
+  ],
+  "rds": [
+    "prod-db"
+  ],
+  "sqs_dlq": [
+    "orders-dlq"
+  ]
+}

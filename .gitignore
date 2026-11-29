@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Release artifacts (built by .github/workflows/release.yml)
+dist/
+
+# Never commit credentials or real AWS exports (they contain account ids, ARNs and
+# sometimes secret values). Keep collected CLI output outside the repository.
+.env
+*.env
+.aws/
+credentials
+aws-exports/
+cdk.out/
+!tests/fixtures/**/cdk.out/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,118 @@
+{
+  "Functions": [
+    {
+      "FunctionName": "legacy-import",
+      "Runtime": "python3.8",
+      "Role": "arn:aws:iam::111122223333:role/legacy",
+      "Handler": "app.handler",
+      "Timeout": 900,
+      "MemorySize": 128,
+      "Architectures": [
+        "x86_64"
+      ],
+      "PackageType": "Zip",
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "Environment": {
+        "Variables": {
+          "DB_PASSWORD": "value-not-printed-1",
+          "STRIPE_API_KEY": "value-not-printed-2",
+          "DB_SECRET_ARN": "arn:aws:secretsmanager:eu-west-1:111122223333:secret:db-AbCdEf",
+          "TABLE_NAME": "orders",
+          "LOG_LEVEL": "INFO"
+        }
+      },
+      "State": "Active",
+      "LastUpdateStatus": "Successful",
+      "VpcConfig": {
+        "SubnetIds": [
+          "subnet-0aaa"
+        ],
+        "SecurityGroupIds": [
+          "sg-0aaa"
+        ],
+        "VpcId": "vpc-0aaa"
+      },
+      "LoggingConfig": {
+        "LogFormat": "JSON",
+        "ApplicationLogLevel": "DEBUG"
+      }
+    },
+    {
+      "FunctionName": "orders-api",
+      "Runtime": "nodejs22.x",
+      "Role": "arn:aws:iam::111122223333:role/orders",
+      "Handler": "index.handler",
+      "Timeout": 10,
+      "MemorySize": 1024,
+      "Architectures": [
+        "arm64"
+      ],
+      "PackageType": "Zip",
+      "TracingConfig": {
+        "Mode": "Active"
+      },
+      "DeadLetterConfig": {
+        "TargetArn": "arn:aws:sqs:eu-west-1:111122223333:orders-dlq"
+      },
+      "Environment": {
+        "Variables": {
+          "PAYMENT_SECRET_ID": "payments/stripe",
+          "TABLE_NAME": "orders"
+        }
+      },
+      "State": "Active",
+      "LastUpdateStatus": "Successful",
+      "VpcConfig": {
+        "SubnetIds": [
+          "subnet-0aaa",
+          "subnet-0bbb"
+        ],
+        "SecurityGroupIds": [
+          "sg-0aaa"
+        ],
+        "VpcId": "vpc-0aaa"
+      }
+    },
+    {
+      "FunctionName": "broken",
+      "Runtime": "nodejs20.x",
+      "Role": "arn:aws:iam::111122223333:role/b",
+      "Timeout": 3,
+      "MemorySize": 256,
+      "Architectures": [
+        "arm64"
+      ],
+      "PackageType": "Zip",
+      "TracingConfig": {
+        "Mode": "Active"
+      },
+      "DeadLetterConfig": {
+        "TargetArn": "arn:aws:sqs:x"
+      },
+      "State": "Failed",
+      "StateReason": "The subnet has no free IP addresses",
+      "LastUpdateStatus": "Failed"
+    },
+    {
+      "FunctionName": "image-fn",
+      "PackageType": "Image",
+      "Role": "arn:aws:iam::111122223333:role/i",
+      "Timeout": 60,
+      "MemorySize": 2048,
+      "Architectures": [
+        "x86_64"
+      ],
+      "TracingConfig": {
+        "Mode": "Active"
+      },
+      "DeadLetterConfig": {
+        "TargetArn": "arn:aws:sqs:y"
+      },
+      "EphemeralStorage": {
+        "Size": 4096
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "aws-cloud-skills",
+  "description": "Practical AWS Agent Skills for developers and small teams: IAM, S3, cost, CloudWatch, Lambda, VPC, CloudFormation/CDK and backup/DR reviews.",
+  "owner": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "plugins": [
+    {
+      "name": "aws-cloud-skills",
+      "source": "./",
+      "description": "Offline AWS reviews from saved CLI output and exports: IAM least privilege, S3 bucket security, cost reduction from Cost Explorer CSV, CloudWatch alarms, Lambda, security groups, CloudFormation/CDK templates and backup/DR plans.",
+      "category": "cloud",
+      "tags": [
+        "aws",
+        "iam",
+        "s3",
+        "finops",
+        "cloudwatch",
+        "lambda",
+        "security-groups",
+        "cloudformation",
+        "cdk",
+        "disaster-recovery"
+      ],
+      "skills": [
+        "./skills/aws-iam-policy-review",
+        "./skills/aws-s3-bucket-security",
+        "./skills/aws-cost-reduction",
+        "./skills/aws-cloudwatch-alarms",
+        "./skills/aws-lambda-review",
+        "./skills/aws-vpc-security-groups",
+        "./skills/aws-iac-template-review",
+        "./skills/aws-backup-dr-plan"
+      ]
+    }
+  ]
+}

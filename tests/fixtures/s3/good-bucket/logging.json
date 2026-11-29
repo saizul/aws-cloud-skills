@@ -1,0 +1,6 @@
+{
+  "LoggingEnabled": {
+    "TargetBucket": "logs-prod",
+    "TargetPrefix": "s3/backups-prod/"
+  }
+}

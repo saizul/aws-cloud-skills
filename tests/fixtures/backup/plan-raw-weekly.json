@@ -1,0 +1,16 @@
+{
+  "BackupPlanName": "weekly",
+  "Rules": [
+    {
+      "RuleName": "weekly",
+      "TargetBackupVaultName": "v",
+      "ScheduleExpression": "cron(0 5 ? * SUN *)",
+      "StartWindowMinutes": 30,
+      "CopyActions": [
+        {
+          "DestinationBackupVaultArn": "arn:aws:backup:eu-west-1:111122223333:backup-vault:other"
+        }
+      ]
+    }
+  ]
+}

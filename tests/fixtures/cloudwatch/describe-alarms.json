@@ -1,0 +1,176 @@
+{
+  "MetricAlarms": [
+    {
+      "AlarmName": "orders-api-errors",
+      "AlarmArn": "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:orders-api-errors",
+      "AlarmDescription": "desc",
+      "ActionsEnabled": true,
+      "OKActions": [
+        "arn:aws:sns:eu-west-1:111122223333:ops-page"
+      ],
+      "AlarmActions": [
+        "arn:aws:sns:eu-west-1:111122223333:ops-page"
+      ],
+      "StateValue": "OK",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "orders-api"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "DatapointsToAlarm": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "TreatMissingData": "notBreaching"
+    },
+    {
+      "AlarmName": "orders-api-throttles",
+      "AlarmArn": "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:orders-api-throttles",
+      "AlarmDescription": "desc",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [],
+      "StateValue": "OK",
+      "MetricName": "Throttles",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "orders-api"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "DatapointsToAlarm": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "TreatMissingData": "notBreaching"
+    },
+    {
+      "AlarmName": "old-fn-errors",
+      "AlarmArn": "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:old-fn-errors",
+      "AlarmDescription": "",
+      "ActionsEnabled": true,
+      "OKActions": [
+        "arn:aws:sns:eu-west-1:111122223333:ops-page"
+      ],
+      "AlarmActions": [
+        "arn:aws:sns:eu-west-1:111122223333:ops-page"
+      ],
+      "StateValue": "INSUFFICIENT_DATA",
+      "MetricName": "Errors",
+      "Namespace": "AWS/Lambda",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "FunctionName",
+          "Value": "deleted-fn"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "DatapointsToAlarm": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "TreatMissingData": "missing"
+    },
+    {
+      "AlarmName": "db-cpu",
+      "AlarmArn": "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:db-cpu",
+      "AlarmDescription": "desc",
+      "ActionsEnabled": false,
+      "OKActions": [
+        "arn:aws:sns:eu-west-1:111122223333:ops-page"
+      ],
+      "AlarmActions": [
+        "arn:aws:sns:eu-west-1:111122223333:ops-page"
+      ],
+      "StateValue": "OK",
+      "MetricName": "CPUUtilization",
+      "Namespace": "AWS/RDS",
+      "Statistic": "Average",
+      "Dimensions": [
+        {
+          "Name": "DBInstanceIdentifier",
+          "Value": "prod-db"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "DatapointsToAlarm": 1,
+      "Threshold": 80.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "TreatMissingData": "notBreaching"
+    },
+    {
+      "AlarmName": "hires",
+      "AlarmArn": "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:hires",
+      "AlarmDescription": "desc",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:eu-west-1:111122223333:ops-page"
+      ],
+      "StateValue": "ALARM",
+      "MetricName": "HTTPCode_ELB_5XX_Count",
+      "Namespace": "AWS/ApplicationELB",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "LoadBalancer",
+          "Value": "app/web-prod/50dc6c495c0c9188"
+        }
+      ],
+      "Period": 10,
+      "EvaluationPeriods": 1,
+      "DatapointsToAlarm": 1,
+      "Threshold": 1.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "TreatMissingData": "notBreaching",
+      "StateUpdatedTimestamp": "2026-11-28T10:00:00Z"
+    },
+    {
+      "AlarmName": "orders-api-duration-math",
+      "AlarmActions": [
+        "arn:aws:sns:eu-west-1:111122223333:ops-page"
+      ],
+      "OKActions": [
+        "arn:aws:sns:eu-west-1:111122223333:ops-page"
+      ],
+      "AlarmDescription": "p95 duration",
+      "StateValue": "OK",
+      "EvaluationPeriods": 3,
+      "DatapointsToAlarm": 2,
+      "Threshold": 8000,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "TreatMissingData": "notBreaching",
+      "Metrics": [
+        {
+          "Id": "d",
+          "ReturnData": true,
+          "MetricStat": {
+            "Metric": {
+              "Namespace": "AWS/Lambda",
+              "MetricName": "Duration",
+              "Dimensions": [
+                {
+                  "Name": "FunctionName",
+                  "Value": "orders-api"
+                }
+              ]
+            },
+            "Period": 300,
+            "Stat": "p95"
+          }
+        }
+      ]
+    }
+  ],
+  "CompositeAlarms": []
+}

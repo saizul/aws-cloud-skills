@@ -1,0 +1,16 @@
+{
+  "BackupVaultList": [
+    {
+      "BackupVaultName": "prod-vault",
+      "Locked": false
+    },
+    {
+      "BackupVaultName": "Default",
+      "Locked": false
+    },
+    {
+      "BackupVaultName": "dr-vault",
+      "Locked": true
+    }
+  ]
+}

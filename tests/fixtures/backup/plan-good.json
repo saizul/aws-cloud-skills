@@ -1,0 +1,44 @@
+{
+  "BackupPlan": {
+    "BackupPlanName": "prod-standard",
+    "Rules": [
+      {
+        "RuleName": "daily-35d",
+        "TargetBackupVaultName": "prod-vault",
+        "ScheduleExpression": "cron(0 3 ? * * *)",
+        "StartWindowMinutes": 60,
+        "EnableContinuousBackup": true,
+        "Lifecycle": {
+          "DeleteAfterDays": 35
+        },
+        "CopyActions": [
+          {
+            "DestinationBackupVaultArn": "arn:aws:backup:eu-central-1:222233334444:backup-vault:dr-vault",
+            "Lifecycle": {
+              "DeleteAfterDays": 35
+            }
+          }
+        ]
+      },
+      {
+        "RuleName": "monthly-1y",
+        "TargetBackupVaultName": "prod-vault",
+        "ScheduleExpression": "cron(0 5 1 * ? *)",
+        "StartWindowMinutes": 60,
+        "Lifecycle": {
+          "MoveToColdStorageAfterDays": 30,
+          "DeleteAfterDays": 365
+        },
+        "CopyActions": [
+          {
+            "DestinationBackupVaultArn": "arn:aws:backup:eu-central-1:222233334444:backup-vault:dr-vault",
+            "Lifecycle": {
+              "MoveToColdStorageAfterDays": 30,
+              "DeleteAfterDays": 365
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

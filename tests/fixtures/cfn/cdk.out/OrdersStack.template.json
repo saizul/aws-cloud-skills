@@ -1,0 +1,189 @@
+{
+ "Parameters": {
+  "DbPassword": {
+   "Type": "String",
+   "Default": "changeme-please"
+  },
+  "ApiTokenSecretName": {
+   "Type": "String"
+  }
+ },
+ "Resources": {
+  "Uploads": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "AccessControl": "PublicRead"
+   },
+   "Metadata": {
+    "aws:cdk:path": "OrdersStack/Uploads/Resource"
+   }
+  },
+  "UploadsPolicy": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "Uploads"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": "*",
+       "Action": "s3:GetObject",
+       "Resource": "arn:aws:s3:::uploads/*"
+      }
+     ]
+    }
+   }
+  },
+  "Db": {
+   "Type": "AWS::RDS::DBInstance",
+   "Properties": {
+    "Engine": "postgres",
+    "PubliclyAccessible": true,
+    "BackupRetentionPeriod": 0,
+    "MasterUsername": "admin",
+    "MasterUserPassword": "ExamplePassw0rd123"
+   },
+   "Metadata": {
+    "aws:cdk:path": "OrdersStack/Db/Resource"
+   }
+  },
+  "OrdersTable": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "KeySchema": [
+     {
+      "AttributeName": "pk",
+      "KeyType": "HASH"
+     }
+    ]
+   }
+  },
+  "DbSg": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "db",
+    "SecurityGroupIngress": [
+     {
+      "IpProtocol": "tcp",
+      "FromPort": 5432,
+      "ToPort": 5432,
+      "CidrIp": "0.0.0.0/0"
+     },
+     {
+      "IpProtocol": "tcp",
+      "FromPort": 8080,
+      "ToPort": 8080,
+      "CidrIp": "0.0.0.0/0"
+     }
+    ]
+   }
+  },
+  "AppRole": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {},
+    "ManagedPolicyArns": [
+     "arn:aws:iam::aws:policy/AdministratorAccess"
+    ],
+    "Policies": [
+     {
+      "PolicyName": "all",
+      "PolicyDocument": {
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": "*",
+         "Resource": "*"
+        },
+        {
+         "Effect": "Allow",
+         "Action": [
+          "s3:*"
+         ],
+         "Resource": "*"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "CiUser": {
+   "Type": "AWS::IAM::User",
+   "Properties": {}
+  },
+  "CiKey": {
+   "Type": "AWS::IAM::AccessKey",
+   "Properties": {
+    "UserName": {
+     "Ref": "CiUser"
+    }
+   }
+  },
+  "Fn": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Runtime": "nodejs16.x",
+    "Environment": {
+     "Variables": {
+      "API_TOKEN": "dummy-dummy-dummy",
+      "TABLE_NAME": "orders",
+      "SECRET_ARN": {
+       "Ref": "X"
+      }
+     }
+    }
+   }
+  },
+  "Logs": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {}
+  },
+  "Vol": {
+   "Type": "AWS::EC2::Volume",
+   "Properties": {
+    "Size": 10,
+    "VolumeType": "gp2",
+    "AvailabilityZone": "eu-west-1a"
+   }
+  },
+  "Lt": {
+   "Type": "AWS::EC2::LaunchTemplate",
+   "Properties": {
+    "LaunchTemplateData": {
+     "ImageId": "ami-123"
+    }
+   }
+  },
+  "Key": {
+   "Type": "AWS::KMS::Key",
+   "Properties": {},
+   "DeletionPolicy": "Retain"
+  },
+  "Http": {
+   "Type": "AWS::ElasticLoadBalancingV2::Listener",
+   "Properties": {
+    "Protocol": "HTTP",
+    "Port": 80,
+    "DefaultActions": [
+     {
+      "Type": "forward",
+      "TargetGroupArn": "arn"
+     }
+    ]
+   }
+  },
+  "Queue": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {}
+  },
+  "Webhook": {
+   "Type": "AWS::SecretsManager::Secret",
+   "Properties": {
+    "SecretString": "whsec-fakevalue123"
+   }
+  }
+ }
+}

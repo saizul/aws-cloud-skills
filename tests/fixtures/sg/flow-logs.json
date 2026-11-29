@@ -1,0 +1,10 @@
+{
+  "FlowLogs": [
+    {
+      "FlowLogId": "fl-1",
+      "ResourceId": "vpc-0f9",
+      "FlowLogStatus": "ACTIVE",
+      "TrafficType": "REJECT"
+    }
+  ]
+}

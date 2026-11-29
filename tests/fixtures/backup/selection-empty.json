@@ -1,0 +1,10 @@
+{
+  "BackupSelection": {
+    "SelectionName": "none",
+    "IamRoleArn": "arn:aws:iam::111122223333:role/backup",
+    "Resources": [],
+    "ListOfTags": []
+  },
+  "SelectionId": "s1",
+  "BackupPlanId": "p1"
+}
